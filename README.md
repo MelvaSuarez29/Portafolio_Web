@@ -312,17 +312,29 @@ Si desactivas `circuito`, también conviene desactivar `pulsos` porque los pulso
 
 ## ☁️ Despliegue
 
-El proyecto incluye `netlify.toml` con:
+Sitio publicado: **https://melvitaps.netlify.app**
+
+El proyecto incluye `netlify.toml` con Node 22, instalación de dependencias de desarrollo, build de Vite, redirección de SPA, cabeceras de seguridad y caché para los assets:
 
 ```toml
 [build]
   command = "npm run build"
   publish = "dist"
 
+[build.environment]
+  NODE_VERSION = "22"
+  NPM_FLAGS = "--include=dev"
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+```
+
+Para actualizar el sitio, haz `git push` a `main` si el repositorio está conectado a Netlify, o ejecuta:
+
+```bash
+netlify deploy --build --prod
 ```
 
 También puede desplegarse en Vercel, GitHub Pages o cualquier hosting estático. En GitHub Pages puede ser necesario ajustar `base` en `vite.config.js` si el sitio se publica en una subruta.
