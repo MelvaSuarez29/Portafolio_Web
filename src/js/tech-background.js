@@ -1,5 +1,5 @@
 /**
- * Fondo tecnológico global de Melva.dev.
+ * Fondo tecnológico global de Melvitap.Dev.
  *
  * Capas (de atrás hacia adelante):
  *   1. Base y viñeta: definidas en CSS (gradiente profundo + rejilla de respaldo).
@@ -102,7 +102,7 @@ export const CONFIG = {
     opacidadMaxima: 0.075,
     desplazamientoScroll: 0.04,
     textos: [
-      'const dev = "Melva";',
+      'const dev = "Melvitap";',
       "<Portfolio />",
       'git commit -m "✨"',
       "while (curioso) { aprender(); }",

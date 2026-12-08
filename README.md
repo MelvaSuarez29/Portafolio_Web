@@ -1,4 +1,4 @@
-# 🌐 Portafolio Web — Melva.dev
+# 🌐 Portafolio Web — Melvitap.Dev
 
 Sitio personal de una sola página para presentar el perfil, las habilidades, los proyectos y los datos de contacto de **Melva Suárez**, estudiante de Desarrollo de Software en la Escuela Politécnica Nacional (Quito, Ecuador).
 
@@ -11,7 +11,7 @@ Identidad visual: tema oscuro tecnológico, acentos neón cian/violeta, gradient
 ## 👩‍💻 Autora
 
 - **Nombre:** Melva Suárez
-- **Marca:** Melva.dev
+- **Marca:** Melvitap.Dev
 - **Rol:** Estudiante de Desarrollo de Software y Desarrolladora Frontend Creativa
 - **Institución:** Escuela Politécnica Nacional
 - **Ubicación:** Quito, Ecuador

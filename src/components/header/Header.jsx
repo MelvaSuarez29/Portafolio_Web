@@ -111,7 +111,7 @@ export default function Header() {
           href="#inicio"
           onClick={close}
           className="group flex items-center gap-space-sm"
-          aria-label="Melvitap_s.dev — Ir al inicio"
+          aria-label="Melvitap.Dev — Ir al inicio"
         >
           <img
             src="/icon-5.svg"

@@ -18,8 +18,8 @@ import imgLocalBusiness from "../assets/8-img.avif";
 
 export const PROFILE = {
   name: "Melva Suárez",
-  brand: "Melva",
-  brandSuffix: ".dev",
+  brand: "Melvitap",
+  brandSuffix: ".Dev",
   role: "Estudiante de Desarrollo de Software & Desarrolladora Frontend Creativa",
   school: "Escuela Politécnica Nacional",
   location: "Quito, Ecuador",

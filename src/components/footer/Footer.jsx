@@ -20,7 +20,7 @@ export default function Footer() {
             <a
               href="#inicio"
               className="group inline-flex items-center gap-space-sm"
-              aria-label="Melvitap_s.dev — Ir al inicio"
+              aria-label="Melvitap.Dev — Ir al inicio"
             >
               <img
                 src="icon-6.svg"
