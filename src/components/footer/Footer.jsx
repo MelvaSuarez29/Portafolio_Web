@@ -20,10 +20,10 @@ export default function Footer() {
             <a
               href="#inicio"
               className="group inline-flex items-center gap-space-sm"
-              aria-label="Melva.dev — Ir al inicio"
+              aria-label="Melvitap_s.dev — Ir al inicio"
             >
               <img
-                src="/favicon.svg"
+                src="icon-6.svg"
                 alt=""
                 width="36"
                 height="36"
@@ -38,9 +38,9 @@ export default function Footer() {
             </a>
 
             <p className="mt-space-md max-w-md font-body-sm text-body-sm leading-relaxed text-text-secondary">
-              Ingeniería de software frontend y arquitectura digital especializada
-              en crear interfaces web inmersivas, componentes ultrarrápidos y
-              experiencias cibernéticas contemporáneas.
+              Ingeniería de software frontend y arquitectura digital
+              especializada en crear interfaces web inmersivas, componentes
+              ultrarrápidos y experiencias cibernéticas contemporáneas.
             </p>
 
             <div className="mt-space-lg flex items-center gap-space-sm">
@@ -60,7 +60,10 @@ export default function Footer() {
             </div>
           </div>
 
-          <nav aria-label="Navegación del pie de página" className="lg:col-span-3">
+          <nav
+            aria-label="Navegación del pie de página"
+            className="lg:col-span-3"
+          >
             <h3 className="font-label-md text-label-md uppercase tracking-wider text-cyan-neon">
               Navegación rápida
             </h3>
@@ -83,8 +86,8 @@ export default function Footer() {
               Disponibilidad profesional
             </h3>
             <p className="mt-space-md max-w-sm font-body-sm text-body-sm leading-relaxed text-text-secondary">
-              Abierta a nuevos retos de arquitectura web, consultoría de frontend
-              reactivo y proyectos de alto calibre técnico.
+              Abierta a nuevos retos de arquitectura web, consultoría de
+              frontend reactivo y proyectos de alto calibre técnico.
             </p>
             <p className="mt-space-md inline-flex items-center gap-space-sm rounded-xl bg-surface-card px-space-md py-2.5 shadow-sm">
               <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
