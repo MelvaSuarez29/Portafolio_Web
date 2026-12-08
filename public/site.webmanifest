@@ -1,0 +1,18 @@
+{
+  "name": "Melva Suárez — Página Web Personal",
+  "short_name": "Melva.dev",
+  "description": "Página web personal de Melva Suárez: proyectos de desarrollo de software, frontend y diseño UI/UX.",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d1227",
+  "theme_color": "#0d1227",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    }
+  ]
+}

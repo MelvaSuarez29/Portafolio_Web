@@ -1,90 +1,120 @@
-import React from "react";
-import "./Footer.css";
+import { PROFILE, SOCIALS } from "../../data/site";
 
-// Enlaces de navegación y redes sociales para el footer
-const footerLinks = {
-  Navegación: [
-    { label: "Inicio", href: "#inicio" },
-    { label: "Sobre mí", href: "#sobre-mi" },
-    { label: "Proyectos", href: "#proyectos" },
-    { label: "Contacto", href: "#contacto" },
-  ],
-  Conecta: [
-    { label: "GitHub", href: "https://github.com/MelvaSuarez29" },
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/in/melvasu%C3%A1rez/",
-    },
-    { label: "Pinterest", href: "https://pin.it/2dyFTs5us" },
-    { label: "Threads", href: "https://www.threads.com/@melvitap_s" },
-    { label: "YouTube", href: "https://www.youtube.com/@melvitap_s" },
-  ],
-};
+const footerNav = [
+  { label: "Inicio", href: "#inicio" },
+  { label: "Sobre mí", href: "#sobre-mi" },
+  { label: "Habilidades & Tecnologías", href: "#habilidades" },
+  { label: "Proyectos Destacados", href: "#proyectos" },
+  { label: "Contacto Directo", href: "#contacto" },
+];
 
-function Footer() {
-  // Función para scroll suave en enlaces internos
-  const scrollTo = (href) => {
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
+/** Pie de página con marca, navegación rápida y disponibilidad profesional. */
+export default function Footer() {
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="footer">
-      <div className="footer-container">
-        <div className="footer-grid">
-          {/* Columna de marca */}
-          <div className="footer-brand">
-            <div className="brand-logo">
-              <img src="/icon-5.svg" alt="Logo Melva" className="logo-img" />
-              <span className="logo-text">
-                Melvitap_s<span className="logo-accent">  Dev</span>
+    <footer className="relative z-10 w-full bg-surface-deep/95 shadow-[0_-1px_12px_rgba(0,0,0,0.35)]">
+      <div className="section-shell py-space-2xl">
+        <div className="grid grid-cols-1 gap-space-xl pb-space-2xl md:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <a
+              href="#inicio"
+              className="group inline-flex items-center gap-space-sm"
+              aria-label="Melva.dev — Ir al inicio"
+            >
+              <img
+                src="/favicon.svg"
+                alt=""
+                width="36"
+                height="36"
+                loading="lazy"
+                className="h-9 w-9 rounded-lg transition-transform duration-300 group-hover:scale-105"
+                aria-hidden="true"
+              />
+              <span className="font-headline-sm text-headline-sm font-bold tracking-tight text-text-primary transition-colors duration-200 group-hover:text-cyan-neon">
+                {PROFILE.brand}
+                <span className="gradient-text">{PROFILE.brandSuffix}</span>
               </span>
-            </div>
-            <p className="brand-description">
-              Estudiante de Desarrollo de Software & Creadora Frontend soy de la
-              Ciudad de Quito, Ecuador. Construyendo aplicaciones web rápidas,
-              accesibles y hermosas, con un toque de creatividad.
+            </a>
+
+            <p className="mt-space-md max-w-md font-body-sm text-body-sm leading-relaxed text-text-secondary">
+              Ingeniería de software frontend y arquitectura digital especializada
+              en crear interfaces web inmersivas, componentes ultrarrápidos y
+              experiencias cibernéticas contemporáneas.
             </p>
-            <div className="availability-badge-footer">
-              <span className="status-dot-footer"></span>
-              <span>Abierta a nuevas oportunidades</span>
+
+            <div className="mt-space-lg flex items-center gap-space-sm">
+              {SOCIALS.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${label} de Melva Suárez`}
+                  title={label}
+                  className="social-btn"
+                >
+                  <Icon aria-hidden="true" className="text-lg" />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Columnas de enlaces dinámicas */}
-          {Object.entries(footerLinks).map(([section, links]) => (
-            <div key={section} className="footer-links">
-              <h4>{section}</h4>
-              <ul>
-                {links.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      onClick={(e) => {
-                        if (link.href.startsWith("#")) {
-                          e.preventDefault();
-                          scrollTo(link.href);
-                        }
-                      }}
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <nav aria-label="Navegación del pie de página" className="lg:col-span-3">
+            <h3 className="font-label-md text-label-md uppercase tracking-wider text-cyan-neon">
+              Navegación rápida
+            </h3>
+            <ul className="mt-space-md flex flex-col gap-space-sm">
+              {footerNav.map(({ label, href }) => (
+                <li key={href}>
+                  <a
+                    href={href}
+                    className="font-body-sm text-body-sm text-text-secondary transition-colors duration-200 hover:text-text-primary"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="lg:col-span-4">
+            <h3 className="font-label-md text-label-md uppercase tracking-wider text-purple-vibrant">
+              Disponibilidad profesional
+            </h3>
+            <p className="mt-space-md max-w-sm font-body-sm text-body-sm leading-relaxed text-text-secondary">
+              Abierta a nuevos retos de arquitectura web, consultoría de frontend
+              reactivo y proyectos de alto calibre técnico.
+            </p>
+            <p className="mt-space-md inline-flex items-center gap-space-sm rounded-xl bg-surface-card px-space-md py-2.5 shadow-sm">
+              <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success-emerald opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-success-emerald" />
+              </span>
+              <span className="font-label-sm text-label-sm text-text-primary">
+                Disponible para proyectos inmediatos
+              </span>
+            </p>
+          </div>
         </div>
 
-        <div className="footer-bottom">
-          <p>©melvitap_s 2026. Todos los derechos reservados.</p>
+        <div className="flex flex-col justify-between gap-space-sm border-t border-outline-variant/30 pt-space-lg font-body-sm text-body-sm text-text-muted sm:flex-row sm:items-center">
           <p>
-            Autora <span className="heart">: </span> Melva Suarez Portafolio
+            © {year} {PROFILE.name}. Todos los derechos reservados.
           </p>
+          <div className="flex flex-wrap items-center gap-space-md">
+            <span aria-disabled="true" title="Próximamente">
+              Privacidad
+            </span>
+            <span aria-disabled="true" title="Próximamente">
+              Términos
+            </span>
+            <span aria-disabled="true" title="Próximamente">
+              Colofón
+            </span>
+          </div>
         </div>
       </div>
     </footer>
   );
 }
-
-export default Footer;
