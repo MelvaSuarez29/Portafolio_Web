@@ -12,18 +12,24 @@ build/
 .parcel-cache/
 *.tsbuildinfo
 
-# Variables de entorno
+# Variables de entorno y secretos
 .env
 .env.*
 !.env.example
+*.local
 
-# Firebase
+# Firebase / Google Cloud
 .firebase/
 firebase-debug.log*
 firestore-debug.log*
 ui-debug.log*
 serviceAccountKey.json
+service-account*.json
+*serviceAccount*.json
 firebase-adminsdk*.json
+application_default_credentials.json
+*.pem
+*.key
 
 # Logs
 logs/
@@ -64,6 +70,3 @@ Desktop.ini
 # Despliegue local
 .netlify/
 .vercel/
-
-# Archivos locales
-*.local

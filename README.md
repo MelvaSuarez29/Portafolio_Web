@@ -129,9 +129,9 @@ npm run preview
 npm run lint
 ```
 
-### 7. Firebase
+### 7. Variables de entorno de Firebase
 
-La configuración pública de Firebase ya está incluida en `src/js/firebase.js`, por lo que el formulario funciona sin pasos adicionales. Si quieres sobrescribirla por entorno, copia `.env.example` a `.env.local` y completa los valores:
+La configuración de Firebase **no se guarda en el código**. Copia `.env.example` a `.env.local` y completa los valores:
 
 ```bash
 VITE_FIREBASE_API_KEY=
@@ -141,6 +141,10 @@ VITE_FIREBASE_STORAGE_BUCKET=
 VITE_FIREBASE_MESSAGING_SENDER_ID=
 VITE_FIREBASE_APP_ID=
 ```
+
+`.env.local` está ignorado por Git. Para Netlify, agrega esas mismas variables en **Site configuration → Environment variables** y vuelve a desplegar.
+
+> Las variables `VITE_*` se incluyen en el bundle del navegador. La configuración web de Firebase no es un secreto; la seguridad depende de las reglas de Firestore. Nunca pongas claves de cuenta de servicio, contraseñas ni secretos privados en variables `VITE_*`.
 
 ---
 
@@ -295,7 +299,7 @@ Cada documento contiene:
 }
 ```
 
-La configuración pública está en `src/js/firebase.js`. Las reglas de seguridad están en `firestore.rules` y permiten únicamente **crear** mensajes validados desde el formulario; la lectura, edición y eliminación quedan bloqueadas desde el cliente.
+La configuración se lee desde variables `VITE_FIREBASE_*` (`.env.local` en desarrollo y variables de entorno en Netlify). Las reglas de seguridad están en `firestore.rules` y permiten únicamente **crear** mensajes validados desde el formulario; la lectura, edición y eliminación quedan bloqueadas desde el cliente.
 
 Para desplegar las reglas:
 
