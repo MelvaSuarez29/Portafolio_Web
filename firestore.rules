@@ -1,0 +1,35 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function mensajeValido(datos) {
+      return datos.keys().hasOnly([
+        'name', 'email', 'subject', 'message',
+        'createdAt', 'status', 'source', 'page'
+      ])
+        && datos.name is string
+        && datos.name.size() >= 2
+        && datos.name.size() <= 120
+        && datos.email is string
+        && datos.email.size() <= 160
+        && datos.email.matches('.+@.+[.].+')
+        && datos.subject is string
+        && datos.subject.size() >= 1
+        && datos.subject.size() <= 160
+        && datos.message is string
+        && datos.message.size() >= 10
+        && datos.message.size() <= 5000
+        && datos.createdAt == request.time
+        && datos.status == 'nuevo'
+        && datos.source == 'portafolio-web'
+        && datos.page is string
+        && datos.page.size() <= 200;
+    }
+
+    match /contactMessages/{mensajeId} {
+      // Solo se permite crear mensajes desde el formulario público.
+      allow create: if mensajeValido(request.resource.data);
+      allow read, update, delete: if false;
+    }
+  }
+}

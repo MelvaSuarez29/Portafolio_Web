@@ -11,6 +11,7 @@ import { CONTACT_INFO, SOCIALS } from "../../data/site";
 
 const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const LIMITS = { name: 120, email: 160, subject: 160, message: 5000 };
 
 function validateForm(values) {
   const errors = {};
@@ -19,22 +20,30 @@ function validateForm(values) {
     errors.name = "Escribe tu nombre o el de tu empresa.";
   } else if (values.name.trim().length < 2) {
     errors.name = "El nombre debe tener al menos 2 caracteres.";
+  } else if (values.name.trim().length > LIMITS.name) {
+    errors.name = `El nombre no puede superar ${LIMITS.name} caracteres.`;
   }
 
   if (!values.email.trim()) {
     errors.email = "Escribe tu correo electrónico.";
   } else if (!EMAIL_PATTERN.test(values.email.trim())) {
     errors.email = "Usa un correo válido, por ejemplo tu.correo@ejemplo.com.";
+  } else if (values.email.trim().length > LIMITS.email) {
+    errors.email = `El correo no puede superar ${LIMITS.email} caracteres.`;
   }
 
   if (!values.subject.trim()) {
     errors.subject = "Indica el asunto del mensaje.";
+  } else if (values.subject.trim().length > LIMITS.subject) {
+    errors.subject = `El asunto no puede superar ${LIMITS.subject} caracteres.`;
   }
 
   if (!values.message.trim()) {
     errors.message = "Cuéntame brevemente sobre tu proyecto.";
   } else if (values.message.trim().length < 10) {
     errors.message = "El mensaje debe tener al menos 10 caracteres.";
+  } else if (values.message.trim().length > LIMITS.message) {
+    errors.message = `El mensaje no puede superar ${LIMITS.message} caracteres.`;
   }
 
   return errors;
@@ -71,6 +80,8 @@ export default function Contact() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
+    if (status === "sending") return;
+
     const nextErrors = validateForm(form);
     setErrors(nextErrors);
 
@@ -84,20 +95,9 @@ export default function Contact() {
     setStatus("sending");
 
     try {
-      // Integración opcional: define VITE_CONTACT_ENDPOINT (Formspree, EmailJS, API propia…).
-      const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT;
-
-      if (endpoint) {
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(form),
-        });
-        if (!response.ok) throw new Error("Respuesta no válida del servidor");
-      } else {
-        // Modo demostración mientras no se configura un endpoint real.
-        await new Promise((resolve) => window.setTimeout(resolve, 1000));
-      }
+      // Firestore se carga bajo demanda para no aumentar el bundle inicial.
+      const { guardarMensajeContacto } = await import("../../js/contact-service");
+      await guardarMensajeContacto(form);
 
       setStatus("success");
       setForm(EMPTY_FORM);
@@ -111,7 +111,7 @@ export default function Contact() {
       setStatus("error");
       showToast(
         "error",
-        "No se pudo enviar el mensaje. Intenta de nuevo o escríbeme por GitHub."
+        "No se pudo guardar el mensaje. Revisa tu conexión e inténtalo otra vez."
       );
     }
   };
@@ -178,6 +178,7 @@ export default function Contact() {
                         name="name"
                         type="text"
                         autoComplete="name"
+                        maxLength={LIMITS.name}
                         value={form.name}
                         onChange={handleChange}
                         placeholder="Tu nombre o empresa"
@@ -202,6 +203,7 @@ export default function Contact() {
                         type="email"
                         inputMode="email"
                         autoComplete="email"
+                        maxLength={LIMITS.email}
                         value={form.email}
                         onChange={handleChange}
                         placeholder="tu.correo@ejemplo.com"
@@ -225,6 +227,7 @@ export default function Contact() {
                       id="subject"
                       name="subject"
                       type="text"
+                      maxLength={LIMITS.subject}
                       value={form.subject}
                       onChange={handleChange}
                       placeholder="Oportunidad laboral, proyecto web, etc."
@@ -247,6 +250,7 @@ export default function Contact() {
                       id="message"
                       name="message"
                       rows={4}
+                      maxLength={LIMITS.message}
                       value={form.message}
                       onChange={handleChange}
                       placeholder="Cuéntame sobre tu proyecto, fechas estimadas, tecnologías..."

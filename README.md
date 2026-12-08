@@ -53,12 +53,15 @@ Identidad visual: tema oscuro tecnológico, acentos neón cian/violeta, gradient
 | PostCSS | 8.4.49 | Procesamiento de CSS |
 | Autoprefixer | 10.4.20 | Compatibilidad entre navegadores |
 | ESLint | 10.3.0 | Análisis estático del código |
+| Firebase | 13.4.0 | SDK web para Firestore |
+| Firestore | Cloud | Almacenamiento de mensajes de contacto |
 | Canvas 2D | API del navegador | Fondo animado sin librerías externas |
 | Google Fonts | Plus Jakarta Sans | Tipografía principal |
 
 ### Librerías principales
 
 - **react** y **react-dom**: base de la aplicación.
+- **firebase**: inicialización del proyecto y escritura en Firestore.
 - **react-icons**: iconografía SVG.
 - **react-router**: instalado para futuras rutas; la landing actual no utiliza un router.
 - **@vitejs/plugin-react**: integración de React con Vite.
@@ -126,15 +129,18 @@ npm run preview
 npm run lint
 ```
 
-### 7. Variables de entorno opcionales
+### 7. Firebase
 
-El formulario funciona en modo demostración por defecto. Para conectarlo a un servicio real, crea `.env.local`:
+La configuración pública de Firebase ya está incluida en `src/js/firebase.js`, por lo que el formulario funciona sin pasos adicionales. Si quieres sobrescribirla por entorno, copia `.env.example` a `.env.local` y completa los valores:
 
 ```bash
-VITE_CONTACT_ENDPOINT=https://formspree.io/f/TU_ID
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
 ```
-
-El endpoint debe aceptar `POST` con JSON (`name`, `email`, `subject`, `message`). Puede ser Formspree, un adaptador de EmailJS o una API propia.
 
 ---
 
@@ -153,9 +159,13 @@ El endpoint debe aceptar `POST` con JSON (`name`, `email`, `subject`, `message`)
 
 ```text
 Portafolio_Web/
+├── .env.example
+├── .firebaserc
 ├── .gitignore
 ├── README.md
 ├── eslint.config.js
+├── firebase.json
+├── firestore.rules
 ├── index.html
 ├── netlify.toml
 ├── package.json
@@ -200,7 +210,10 @@ Portafolio_Web/
     │       ├── Reveal.jsx
     │       └── ScrollProgress.jsx
     ├── data/site.js
-    ├── js/tech-background.js
+    ├── js/
+    │   ├── contact-service.js
+    │   ├── firebase.js
+    │   └── tech-background.js
     └── pages/
         ├── Dashboard.jsx
         ├── Landing.jsx
@@ -219,7 +232,7 @@ Portafolio_Web/
 - **Sobre mí:** trayectoria, enfoque de trabajo y métricas personales.
 - **Habilidades:** tecnologías, niveles y chips secundarios.
 - **Proyectos:** tarjetas con filtros, enlaces a demo y repositorio.
-- **Contacto:** información directa y formulario con validación y estados de envío.
+- **Contacto:** información directa y formulario con validación, envío a Firestore y estados de guardado.
 - **Footer:** navegación secundaria, redes y créditos.
 
 ---
@@ -254,6 +267,45 @@ Sustituye `public/cv-melva-suarez.pdf` por el currículum real. El botón «Desc
 - GitHub, LinkedIn, Threads, YouTube y Pinterest están centralizados en `PROFILE` (`src/data/site.js`).
 - Los enlaces «Ver Demo / Ver Prototipo / Ver Ejecutable» sin URL pública se muestran como **“Próximamente”** para evitar enlaces rotos. Cuando exista la URL, asígnala en `demoLink` dentro de `PROJECTS`.
 - «Privacidad», «Términos» y «Colofón» del pie son marcadores deshabilitados a la espera de páginas reales.
+
+---
+
+## 🔥 Formulario de contacto y Firestore
+
+El formulario de la sección **«Envíame un mensaje»** guarda cada envío en Firestore:
+
+- **Proyecto:** `melvitap-s`
+- **Colección:** `contactMessages`
+- **Inicialización:** `src/js/firebase.js`
+- **Guardado:** `src/js/contact-service.js`
+- **Formulario:** `src/components/contact/Contact.jsx`
+
+Cada documento contiene:
+
+```json
+{
+  "name": "Nombre de la persona",
+  "email": "correo@ejemplo.com",
+  "subject": "Asunto del mensaje",
+  "message": "Contenido del mensaje",
+  "createdAt": "timestamp del servidor",
+  "status": "nuevo",
+  "source": "portafolio-web",
+  "page": "/"
+}
+```
+
+La configuración pública está en `src/js/firebase.js`. Las reglas de seguridad están en `firestore.rules` y permiten únicamente **crear** mensajes validados desde el formulario; la lectura, edición y eliminación quedan bloqueadas desde el cliente.
+
+Para desplegar las reglas:
+
+```bash
+npx firebase-tools@latest login
+npx firebase-tools@latest use melvitap-s
+npx firebase-tools@latest deploy --only firestore:rules
+```
+
+> Si vas a consultar los mensajes desde un panel administrativo, hazlo con Firebase Console o con una cuenta de servicio segura; no habilites lectura pública en las reglas.
 
 ---
 

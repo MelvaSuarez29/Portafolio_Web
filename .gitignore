@@ -17,6 +17,14 @@ build/
 .env.*
 !.env.example
 
+# Firebase
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+serviceAccountKey.json
+firebase-adminsdk*.json
+
 # Logs
 logs/
 *.log
