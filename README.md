@@ -234,7 +234,7 @@ Portafolio_Web/
 
 - **Inicio:** presentación principal, rol, enlaces sociales y llamadas a la acción.
 - **Sobre mí:** trayectoria, enfoque de trabajo y métricas personales.
-- **Habilidades:** tecnologías, niveles y chips secundarios.
+- **Habilidades:** tecnologías y chips secundarios.
 - **Proyectos:** tarjetas con filtros, enlaces a demo y repositorio.
 - **Contacto:** información directa y formulario con validación, envío a Firestore y estados de guardado.
 - **Footer:** navegación secundaria, redes y créditos.
@@ -251,7 +251,7 @@ Casi todo el contenido vive en **`src/data/site.js`**:
 - `NAV_LINKS`: secciones de navegación.
 - `SOCIALS`: redes con usuario e icono.
 - `HERO_METRICS` y `ABOUT_METRICS`: métricas y contadores.
-- `SKILLS`, `SKILL_LEVELS` y `SECONDARY_CHIPS`: catálogo de tecnologías.
+- `SKILLS` y `SECONDARY_CHIPS`: catálogo de tecnologías.
 - `PROJECTS` y `PROJECT_FILTERS`: proyectos, categorías y enlaces.
 - `CONTACT_INFO`: datos de contacto rápido.
 
@@ -310,6 +310,14 @@ npx firebase-tools@latest deploy --only firestore:rules
 ```
 
 > Si vas a consultar los mensajes desde un panel administrativo, hazlo con Firebase Console o con una cuenta de servicio segura; no habilites lectura pública en las reglas.
+
+### Solución de problemas del formulario
+
+Si al enviar el formulario aparece un error de permisos (`permission-denied`) o de configuración:
+
+1. **Publicar las reglas de Firestore:** asegúrate de que las reglas de `firestore.rules` (colección `contactMessages`) estén desplegadas en el proyecto `melvitap-s` (configurado en `.firebaserc`) ejecutando `firebase deploy --only firestore:rules`, o copiando el contenido de `firestore.rules` en **Firebase Console → Firestore Database → Reglas → Publicar**.
+2. **Configurar variables en Netlify:** verifica que las 6 variables `VITE_FIREBASE_*` estén cargadas en **Netlify → Site configuration → Environment variables** y luego ejecuta **Clear cache and deploy site** para regenerar el bundle con esos valores.
+3. **Verificar la base de datos:** confirma en **Firebase Console → Firestore Database** que la base de datos exista y esté creada en el proyecto `melvitap-s`.
 
 ---
 

@@ -13,6 +13,24 @@ const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const LIMITS = { name: 120, email: 160, subject: 160, message: 5000 };
 
+function getSubmitErrorMessage(error) {
+  const code = error?.code ?? "";
+  const message = error?.message ?? "";
+
+  if (code === "permission-denied" || code === "firestore/permission-denied") {
+    return "El servidor rechazó el mensaje. Inténtalo más tarde.";
+  }
+
+  if (
+    code === "firebase/incomplete-config" ||
+    message.includes("Configuración de Firebase incompleta")
+  ) {
+    return "El formulario no está disponible temporalmente. Inténtalo más tarde.";
+  }
+
+  return "No se pudo guardar el mensaje. Revisa tu conexión e inténtalo otra vez.";
+}
+
 function validateForm(values) {
   const errors = {};
 
@@ -54,6 +72,7 @@ export default function Contact() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
+  const [submitError, setSubmitError] = useState("");
   const [toast, setToast] = useState(null);
 
   useEffect(() => {
@@ -93,6 +112,7 @@ export default function Contact() {
     }
 
     setStatus("sending");
+    setSubmitError("");
 
     try {
       // Firestore se carga bajo demanda para no aumentar el bundle inicial.
@@ -107,17 +127,29 @@ export default function Contact() {
         "¡Gracias por contactarme! Responderé a tu correo en menos de 24 horas."
       );
     } catch (error) {
-      console.error("Error al enviar el formulario:", error);
+      const errorCode = error?.code || "sin-codigo";
+      const errorMessage = error?.message || String(error);
+      console.error("Error al enviar el formulario:", errorCode, errorMessage);
+
+      if (
+        errorCode === "firebase/incomplete-config" ||
+        errorMessage.includes("Configuración de Firebase incompleta")
+      ) {
+        console.error(
+          "Diagnóstico para desarrollador: verifica que las 6 variables VITE_FIREBASE_* estén definidas en .env.local o en Netlify."
+        );
+      }
+
+      const userMessage = getSubmitErrorMessage(error);
       setStatus("error");
-      showToast(
-        "error",
-        "No se pudo guardar el mensaje. Revisa tu conexión e inténtalo otra vez."
-      );
+      setSubmitError(userMessage);
+      showToast("error", userMessage);
     }
   };
 
   const resetForm = () => {
     setStatus("idle");
+    setSubmitError("");
     setForm(EMPTY_FORM);
     setErrors({});
   };
@@ -265,9 +297,9 @@ export default function Contact() {
                     )}
                   </div>
 
-                  {status === "error" && (
+                  {status === "error" && submitError && (
                     <p role="alert" className="font-body-sm text-body-sm text-error">
-                      No se pudo completar el envío. Revisa tu conexión e inténtalo otra vez.
+                      {submitError}
                     </p>
                   )}
 

@@ -254,27 +254,6 @@
     @apply flex flex-col items-start gap-0.5 rounded-xl bg-surface-container-high/80 p-space-md transition-all duration-200 hover:-translate-y-1 hover:bg-surface-bright;
   }
 
-  .skill-bar {
-    @apply h-1.5 w-full overflow-hidden rounded-full bg-surface-container-highest;
-  }
-
-  .skill-bar > span {
-    @apply block h-full rounded-full bg-brand-gradient;
-    width: 0;
-    transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .reveal.is-visible .skill-bar > span {
-    width: var(--skill-value, 100%);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .skill-bar > span {
-      width: var(--skill-value, 100%);
-      transition: none;
-    }
-  }
-
   .input-field {
     @apply w-full rounded-xl bg-surface-container-high/90 px-space-md py-3 font-body-md text-body-md text-text-primary transition-all placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-cyan-neon/70;
   }

@@ -17,10 +17,12 @@ const variablesFaltantes = Object.entries(firebaseConfig)
   .map(([nombre]) => nombre);
 
 if (variablesFaltantes.length) {
-  throw new Error(
+  const error = new Error(
     `Configuración de Firebase incompleta. Faltan: ${variablesFaltantes.join(", ")}. ` +
       "Define las variables VITE_FIREBASE_* en .env.local o en Netlify."
   );
+  error.code = "firebase/incomplete-config";
+  throw error;
 }
 
 // Reutiliza la app si ya existe para evitar inicializaciones duplicadas en HMR.

@@ -73,13 +73,6 @@ export const SKILLS = [
   { abbr: "Fi", name: "Figma", level: "Prototipado", color: "#A855F7" },
 ];
 
-export const SKILL_LEVELS = [
-  { name: "Python", value: 78 },
-  { name: "Java / Spring Boot", value: 66 },
-  { name: "React / JavaScript", value: 74 },
-  { name: "C++ / Qt", value: 62 },
-];
-
 export const SECONDARY_CHIPS = [
   "PostgreSQL",
   "Spring Boot",

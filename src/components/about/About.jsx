@@ -5,7 +5,6 @@ import {
   ABOUT_METRICS,
   SECONDARY_CHIPS,
   SKILLS,
-  SKILL_LEVELS,
 } from "../../data/site";
 
 /** Sección "Sobre mí" con perfil editorial y catálogo de habilidades. */
@@ -131,35 +130,6 @@ export default function About() {
                   <span className="font-badge-code text-badge-code text-text-muted">
                     {level}
                   </span>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-space-lg space-y-space-sm">
-              <div className="flex items-center justify-between gap-space-sm">
-                <h4 className="font-label-sm text-label-sm uppercase tracking-wider text-text-muted">
-                  Nivel técnico
-                </h4>
-                <span className="font-badge-code text-badge-code text-text-muted">
-                  Autoevaluación
-                </span>
-              </div>
-              {SKILL_LEVELS.map(({ name, value }) => (
-                <div key={name}>
-                  <div className="mb-1 flex items-center justify-between gap-space-sm font-label-sm text-label-sm text-text-secondary">
-                    <span>{name}</span>
-                    <span className="text-cyan-neon">{value}%</span>
-                  </div>
-                  <div
-                    className="skill-bar"
-                    role="progressbar"
-                    aria-label={`Nivel de ${name}`}
-                    aria-valuenow={value}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                  >
-                    <span style={{ "--skill-value": `${value}%` }} />
-                  </div>
                 </div>
               ))}
             </div>
