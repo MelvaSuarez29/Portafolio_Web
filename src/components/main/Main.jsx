@@ -1,4 +1,4 @@
-import { FiArrowRight, FiBookOpen, FiCheckCircle, FiDownload } from "react-icons/fi";
+import { FiArrowRight, FiCheckCircle, FiDownload } from "react-icons/fi";
 import Counter from "../ui/Counter";
 import Reveal from "../ui/Reveal";
 import profileImg from "../../assets/1-Perfil.jpg";
@@ -19,8 +19,8 @@ export default function Main() {
           <Reveal className="flex flex-col items-start gap-space-lg lg:col-span-7">
             <p className="pill-status">
               <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success-emerald opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-success-emerald" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-purple-vibrant opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-purple-vibrant" />
               </span>
               Disponible para trabajar / Open to Work
             </p>
@@ -105,18 +105,6 @@ export default function Main() {
                   </p>
                   <p className="font-label-md text-label-md font-bold text-cyan-neon">
                     1+ Años
-                  </p>
-                </div>
-              </div>
-
-              <div className="absolute -bottom-4 -left-4 flex items-center gap-space-sm rounded-xl bg-surface-container-highest/90 px-3 py-2 shadow-lg backdrop-blur-xl">
-                <FiBookOpen aria-hidden="true" className="text-lg text-purple-vibrant" />
-                <div className="leading-tight">
-                  <p className="font-label-sm text-[0.625rem] uppercase tracking-wider text-text-muted">
-                    Formación
-                  </p>
-                  <p className="font-label-md text-label-md font-bold text-purple-vibrant">
-                    EPN Quito
                   </p>
                 </div>
               </div>

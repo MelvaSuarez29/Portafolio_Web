@@ -91,8 +91,8 @@ export default function Footer() {
             </p>
             <p className="mt-space-md inline-flex items-center gap-space-sm rounded-xl bg-surface-card px-space-md py-2.5 shadow-sm">
               <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success-emerald opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-success-emerald" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-neon opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-neon" />
               </span>
               <span className="font-label-sm text-label-sm text-text-primary">
                 Disponible para proyectos inmediatos
